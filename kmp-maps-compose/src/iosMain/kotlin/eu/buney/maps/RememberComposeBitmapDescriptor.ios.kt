@@ -149,16 +149,17 @@ internal fun Image.toUIImage(): UIImage {
             bitmapInfo = bitmapInfo
         ) ?: error("Failed to create bitmap context")
 
-        try {
-            val cgImage = CGBitmapContextCreateImage(context)
-                ?: error("Failed to create CGImage from context")
-            try {
-                return UIImage.imageWithCGImage(cgImage, scale, orientation = UIImageOrientation.UIImageOrientationUp)
-            } finally {
-                CGImageRelease(cgImage)
-            }
+        // The CGImage copies (copy-on-write) the context's pixels, so the context can go right away.
+        val cgImage = try {
+            CGBitmapContextCreateImage(context)
         } finally {
             CGContextRelease(context)
+        } ?: error("Failed to create CGImage from context")
+
+        try {
+            return UIImage.imageWithCGImage(cgImage, scale, orientation = UIImageOrientation.UIImageOrientationUp)
+        } finally {
+            CGImageRelease(cgImage)
         }
     } finally {
         CGColorSpaceRelease(colorSpace)

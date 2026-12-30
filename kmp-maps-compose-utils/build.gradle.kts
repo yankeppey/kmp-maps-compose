@@ -24,7 +24,7 @@ kotlin {
     @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
     abiValidation()
 
-    androidLibrary {
+    android {
         namespace = "eu.buney.maps.utils"
         compileSdk = 37
         minSdk = 24
@@ -47,10 +47,9 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":kmp-maps-compose"))
-            implementation(compose.runtime)
-            implementation(compose.foundation)
-            implementation(compose.components.uiToolingPreview)
-            implementation(compose.preview)
+            implementation(libs.compose.runtime)
+            implementation(libs.compose.foundation)
+            implementation(libs.compose.ui.tooling.preview)
         }
     }
 }

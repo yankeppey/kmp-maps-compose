@@ -1,8 +1,10 @@
 [versions]
-kmp-maps-compose = "0.7.0"
+kmp-maps-compose = "0.7.1"
 kotlin = "2.4.20"
 compose = "1.12.1"
-agp = "9.4.1"
+# Material 3 is versioned separately from the rest of Compose Multiplatform.
+compose-material3 = "1.9.0"
+agp = "9.5.3"
 maps-compose = "8.3.0"
 # play-services-maps version should match maps-compose transitive dependency:
 # maps-compose 8.3.0 -> maps-ktx 6.0.1 -> play-services-maps 20.0.0
@@ -12,12 +14,19 @@ activity-compose = "1.13.0"
 androidx-core = "1.19.0"
 kermit = "2.1.0"
 buildkonfig = "0.18.0"
-spmForKmp = "1.9.6-beta2"
+spmForKmp = "1.11.0"
 vanniktechMavenPublish = "0.36.0"
 
 [libraries]
 kmp-maps-compose = { module = "eu.buney.maps:kmp-maps-compose", version.ref = "kmp-maps-compose" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose" }
+compose-ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-material3" }
+# Pinned at 1.7.3 by Compose Multiplatform, which no longer updates it (sample only).
+compose-material-icons-extended = { module = "org.jetbrains.compose.material:material-icons-extended", version = "1.7.3" }
 compose-components-resources = { group = "org.jetbrains.compose.components", name = "components-resources", version.ref = "compose" }
 google-maps-compose = { module = "com.google.maps.android:maps-compose", version.ref = "maps-compose" }
 play-services-maps = { module = "com.google.android.gms:play-services-maps", version.ref = "play-services-maps" }

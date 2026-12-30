@@ -18,7 +18,7 @@ if (secretsPropertiesFile.exists()) {
 }
 
 kotlin {
-    androidLibrary {
+    android {
         namespace = "eu.buney.sample.shared"
         compileSdk = 37
         minSdk = 24
@@ -47,12 +47,12 @@ kotlin {
             // implementation(libs.kmp.maps.compose)
             implementation(project(":kmp-maps-compose"))
             implementation(project(":kmp-maps-compose-utils"))
-            implementation(compose.runtime)
-            implementation(compose.foundation)
-            implementation(compose.material3)
-            implementation(compose.materialIconsExtended)
-            implementation(compose.ui)
-            implementation(compose.components.resources)
+            implementation(libs.compose.runtime)
+            implementation(libs.compose.foundation)
+            implementation(libs.compose.material3)
+            implementation(libs.compose.material.icons.extended)
+            implementation(libs.compose.ui)
+            implementation(libs.compose.components.resources)
             implementation(libs.kermit)
         }
 

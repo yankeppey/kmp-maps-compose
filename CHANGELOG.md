@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.7.1
+
+Based on [android-maps-compose 8.3.0](https://github.com/googlemaps/android-maps-compose).
+
+**SDK Versions:**
+- Google Maps iOS SDK: 10.15.0
+- Google Play Services Maps: 20.0.0
+
+**Requires:** Kotlin 2.4.20, `compileSdk` 37 (unchanged from 0.7.0)
+
+### Bug Fixes
+
+- **iOS: Fix a memory leak in marker icons** - every conversion of a Skia image to a `UIImage` (Compose-rendered markers and `ImageBitmap`-based `BitmapDescriptor`s) kept an extra reference to the `CGImage` it created, so the icon's pixel buffer was never freed even after the marker went away. Apps whose marker icons are re-rendered often accumulated memory steadily. Thanks to @necatisozer (#31)
+
+### Other Changes
+
+- Updated AGP to 9.5.3, Gradle to 9.9.4, spm4Kmp to 1.11.0. The spm4Kmp update lets the library build from source under Xcode 27, where `swift build` changed its output layout
+- `kmp-maps-compose-utils` no longer depends on `components-ui-tooling-preview`, which it never used
+
 ## 0.7.0
 
 Based on [android-maps-compose 8.3.0](https://github.com/googlemaps/android-maps-compose).

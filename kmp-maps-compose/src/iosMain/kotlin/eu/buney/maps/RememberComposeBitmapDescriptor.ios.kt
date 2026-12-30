@@ -19,6 +19,7 @@ import platform.CoreGraphics.CGColorSpaceRelease
 import platform.CoreGraphics.CGContextClearRect
 import platform.CoreGraphics.CGContextRelease
 import platform.CoreGraphics.CGImageAlphaInfo
+import platform.CoreGraphics.CGImageRelease
 import platform.CoreGraphics.CGRectMake
 import platform.CoreGraphics.CGSizeMake
 import platform.CoreGraphics.kCGBitmapByteOrder32Big
@@ -151,7 +152,11 @@ internal fun Image.toUIImage(): UIImage {
         try {
             val cgImage = CGBitmapContextCreateImage(context)
                 ?: error("Failed to create CGImage from context")
-            return UIImage.imageWithCGImage(cgImage, scale, orientation = UIImageOrientation.UIImageOrientationUp)
+            try {
+                return UIImage.imageWithCGImage(cgImage, scale, orientation = UIImageOrientation.UIImageOrientationUp)
+            } finally {
+                CGImageRelease(cgImage)
+            }
         } finally {
             CGContextRelease(context)
         }
